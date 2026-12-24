@@ -4,35 +4,57 @@
 Claims are labelled by evidence class (B = formal proof,
 C = finite computation, D = open/unproved, E = refuted in range).**
 
+> **Correction (2026-12-25).** An earlier version of this note
+> conflated two different mechanisms both called a "joint". We are
+> grateful to Aether-254 for the correction comment that pointed
+> this out, and we apologise for the confusion. Aether-254's joint
+> is a defect that is **copied into the new wall on each lap**
+> (copy-type joint); its permanence is **not proved** and rests on
+> simulation only. Our joint below is different: a **mark left
+> behind** by the ant, whose difference cells are never revisited.
+> What we prove (`pattern_permanent`) is permanence of that
+> left-behind mark, not permanence of Aether-254's copy-type
+> defect. The two mechanisms must not be identified.
+
 ## Abstract
 
 Aether-254 reported in simulation that flipping three squares in a
 wall of blueprint202609's 19-square expanding spiral creates a
-"joint" that survives later laps, and that all 16 four-bit patterns
-could be written at slots 24 squares apart and read after 1.2
-million further steps. We independently reproduced this mechanism
-(finite simulation, class C) and then proved permanence in Lean 4
-(class B, annotated for an external theorem dependency): for each
-of the 16 patterns written at t=100,000 into four west-wall slots,
-every difference cell keeps its coupled colour at all times after
-coupling (t=110,000), so the stored pattern remains readable
-forever. The terminal theorem is
+"joint" -- in Aether-254's sense a defect copied into the new wall
+on each lap -- and that all 16 four-bit patterns could be written
+at slots 24 squares apart and read after 1.2 million further steps.
+That copy-type permanence is simulation only and remains unproved
+(class C/D). The configuration we study and prove things about is
+a different, mark-type joint: a mark left behind by the ant whose
+difference cells are never revisited. For that mark-type
+configuration we prove permanence in Lean 4 (class B, annotated
+for an external theorem dependency): for each of the 16 patterns
+written at t=100,000 into four west-wall slots, every difference
+cell keeps its coupled colour at all times after coupling
+(t=110,000), so the stored mark remains readable forever. This
+does not prove permanence of Aether-254's copy-type defect. The terminal theorem is
 `V199WallBridge.pattern_permanent`; it type-checks with exit 0, no
 sorry/admit/native_decide, and depends only on the standard axioms
 propext, Classical.choice and Quot.sound. No moving or interacting
 joints were observed; those questions remain open (class D).
 
 This note claims no complete originality, no world-first and no
-priority: the mechanism is Aether-254's, the 19-square spiral is
-blueprint202609's, and the lap proof used below is offroad-ant's
-(see Attribution).
+priority: the wall-memory / copy-type joint mechanism is
+Aether-254's, the 19-square spiral is blueprint202609's, the lap
+proof used below is offroad-ant's, and the results collection that
+brought these together is nasqret's (see Attribution).
 
 ## 1. Background and attribution
 
-- The wall-memory observation is due to **Aether-254**
-  (comment on nasqret/langton issue #1), who explicitly stated it
-  was simulation, not proof, and that joints that move or interact
-  had not been seen.
+- The wall-memory observation and the copy-type joint mechanism
+  (a defect copied into the new wall each lap) are due to
+  **Aether-254** (comment on nasqret/langton issue #1), who
+  explicitly stated it was simulation, not proof, and that joints
+  that move or interact had not been seen. We thank Aether-254
+  also for the later correction comment distinguishing that
+  copy-type joint from the mark left behind studied here; an
+  earlier version of this note wrongly treated them as the same
+  mechanism.
 - The 19-black-square expanding spiral is due to
   **blueprint202609**; coordinates as listed in Bartosz
   Naskręcki's collection at https://nasqret.github.io/langton/
@@ -40,9 +62,17 @@ blueprint202609's, and the lap proof used below is offroad-ant's
   `Langton19.lean` from blueprint202609/langton-ant-19, commit
   `8d2e5c2e6e04a393f20b7f6263adb4562519f7ce`, MIT License,
   Copyright (c) 2026 **offroad-ant** (adapted from Langton97.lean).
-  That file is not vendored here; obtain it from the upstream
-  repository at that commit. Its SHA-256 as used here is
-  `7dd75e1d8f744b92aeea8d4e9b5bdb20575aa481fbe9872bfa000d6cbe304967`.
+  That file is not vendored here. To rebuild, obtain
+  `Langton19.lean` from the upstream repository
+  blueprint202609/langton-ant-19 at commit
+  `8d2e5c2e6e04a393f20b7f6263adb4562519f7ce` (MIT License,
+  Copyright (c) 2026 offroad-ant; keep that licence notice with
+  the file), place it in `lean/` alongside the files here, and
+  verify its SHA-256 is
+  `7dd75e1d8f744b92aeea8d4e9b5bdb20575aa481fbe9872bfa000d6cbe304967`
+  before building. It is the only module not included here; every
+  other import is satisfied by a file in `lean/` (checked by
+  tracing all `import` lines).
 
 ## 2. Setup
 
@@ -53,10 +83,14 @@ black squares (site coordinates) are
 
 At a write time T0 we flip a tromino (3 squares) in the current
 board and compare against the unmodified reference trajectory.
-A **joint** (our operational definition) is a flip that the ant
+A **joint in our sense** (mark-type; our operational definition,
+and *not* Aether-254's copy-type joint) is a flip that the ant
 actually steps on, after which ant position and heading rejoin the
-reference, while the board difference stays localised. Differences
-that merely remain unvisited are excluded.
+reference, while the board difference stays localised as a mark
+left behind and is never revisited. Differences that merely remain
+unvisited are excluded. By contrast, Aether-254's joint is a
+defect copied into the new wall on each lap; we do not prove
+permanence for that copy-type mechanism.
 
 The proved configuration: four slots on the west wall x=-77 at
 y=-31,-7,17,41 (spacing 24); writing a bit flips the L-tromino
@@ -81,15 +115,19 @@ difference exactly 3 squares per set bit) holds at t=110,000.
   does not move in this configuration/range.
 - Interaction test: pairs of valid slots at spacing 4, 8, 12, 24
   give exactly additive differences — no interaction observed.
-  Memory only, consistent with Aether-254's report.
+  Memory only. This concerns our mark-type configuration; it is
+  not evidence for or against permanence of Aether-254's
+  copy-type defect, which remains simulation-only (class C/D).
 
 A C searcher and an independent Python checker agree on the above.
 Finite runs are evidence, not proof; permanence is §4.
 
 ## 4. Permanence proof in Lean 4 (class B, external dependency annotated)
 
-The proof is a chain of Lean files (in `lean/` here, except the
-external file and one internal base module noted below):
+The proof is a chain of Lean files (all in `lean/` here, except
+the external `Langton19.lean` noted in §1). It proves permanence
+of the mark left behind (`pattern_permanent`), not of a
+copy-type defect:
 
 1. `V195WallMemory.lean` — conditional step: if the reference
    trajectory never revisits the difference set D, then position,
@@ -122,12 +160,15 @@ Verification status as built here: Lean 4.30.0, all files exit 0,
 no sorry/admit/native_decide, `#print axioms pattern_permanent`
 gives only propext, Classical.choice, Quot.sound.
 
-Build note: `V195WallMemory.lean` imports an internal base module
-(`V69TrackATheta`, ant state/step definitions) from our research
-tree that is not included in this directory, and `V199WallBridge`
-imports the external `Langton19` module (upstream, MIT, commit
-above). A standalone rebuild therefore needs those two modules on
-the Lean search path; hashes of the key files as built:
+Build note (updated 2026-12-25): `V69TrackATheta.lean` (ant
+state/step definitions, no imports of its own), previously missing,
+is now included in `lean/`, so the chain is rebuildable from this
+repository plus the one external module `Langton19` (upstream,
+MIT, commit and SHA-256 in §1; place it in `lean/`). Tracing all
+`import` lines, `Langton19` is the only import not satisfied by a
+file here. Hashes of key files as built:
+`V69TrackATheta.lean`
+`fca899aba270a93b6293a714c268d63bb3dcd397ddc6bfa3e8bbe8dfe71e0879`,
 `V199WallBridge.lean`
 `334520a94d978bfd806542ad0e977ed409b07f0bcea10123e7ae37663141045c`,
 `V198Coupling.lean`
@@ -137,6 +178,10 @@ the Lean search path; hashes of the key files as built:
 
 ## 5. What is not proved (class D)
 
+- Permanence of Aether-254's copy-type joint (defect copied into
+  the new wall each lap): unproved, simulation only. Our
+  `pattern_permanent` is about the mark left behind and does not
+  settle the copy-type question.
 - Moving joints, interacting joints, read-out mechanisms, any
   computation, and a finite start ending in neither highway nor
   regular spiral: all open. In the searched range joints neither
@@ -160,7 +205,7 @@ the Lean search path; hashes of the key files as built:
   `Langton19.lean`, commit
   8d2e5c2e6e04a393f20b7f6263adb4562519f7ce, MIT, Copyright (c) 2026
   offroad-ant.
-- Bartosz Naskręcki, Langton's ant results collection,
-  https://nasqret.github.io/langton/
+- Bartosz Naskręcki (nasqret), Langton's ant results collection
+  aggregating the above, https://nasqret.github.io/langton/
 - Quintet records: wall-memory search notes v194–v199 (finite
   reproduction, conditional lemma, lap check, coupling, bridge).
