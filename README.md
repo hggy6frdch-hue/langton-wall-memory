@@ -150,17 +150,21 @@ copy-type defect:
    tm 12 = 109465, tm 13 = 120353; site coordinates = external
    coordinates + (4,5), state correspondence proved by induction).
 
-**Terminal theorem** (`V199WallBridge.pattern_permanent`): for every
+**Terminal theorem** (`V199WallBridge.written_pattern_permanent`,
+combining `written_eq_coupled` with `pattern_permanent`): for every
 pattern p < 16 and every n, every difference cell of p has, at time
-110,000+n in the written trajectory, the same colour as in the
-coupled state. Hence each stored pattern is readable at all later
-times.
+100,000+10,000+n in the written trajectory, the same colour as in
+the coupled state. Hence each stored pattern is readable at all
+later times. (`pattern_permanent` is the same statement starting
+from the coupled state.)
 
 Verification status as built here: Lean 4.30.0, all files exit 0,
-no sorry/admit/native_decide, `#print axioms pattern_permanent`
+no sorry/admit/native_decide, `#print axioms written_pattern_permanent`
 gives only propext, Classical.choice, Quot.sound.
 
-Build note (updated 2026-12-25): `V69TrackATheta.lean` (ant
+Build note (updated 2026-12-25): `lean-toolchain` pins
+Lean 4.30.0 (`leanprover/lean4:v4.30.0`); newer Lean (e.g. 4.36.0)
+is known to fail in `V69TrackATheta.lean`. `V69TrackATheta.lean` (ant
 state/step definitions, no imports of its own), previously missing,
 is now included in `lean/`, so the chain is rebuildable from this
 repository plus the one external module `Langton19` (upstream,
@@ -170,7 +174,7 @@ file here. Hashes of key files as built:
 `V69TrackATheta.lean`
 `fca899aba270a93b6293a714c268d63bb3dcd397ddc6bfa3e8bbe8dfe71e0879`,
 `V199WallBridge.lean`
-`334520a94d978bfd806542ad0e977ed409b07f0bcea10123e7ae37663141045c`,
+`44ca15f61d3f9e9d6bc337e5716f5ee92d0810b76a6f1a1ab2085af4ef1f52e1`,
 `V198Coupling.lean`
 `53b4c44dc79e45ef255fe12ef6dbcb9ec530459e79d31ed087385614ec79b1b9`,
 `V197WallLap.lean`

@@ -326,7 +326,22 @@ theorem pattern_permanent (p : Nat) (hp : p < 16) (n : Nat) :
         (decodeMS (coupledState p)).col c :=
   pattern_permanent_of_external partner coverage12 futureCover p hp n
 
+/-- **Final combined statement.** For every 4-bit pattern `p < 16`
+written at t=100000 into the four west-wall slots, every diff cell
+keeps its coupled colour at every time `10000 + n` after writing
+(i.e. all times from coupling at t=110000 onward).  This combines
+`written_eq_coupled` (written state reaches the coupled state in
+10000 steps) with `pattern_permanent`. -/
+theorem written_pattern_permanent (p : Nat) (hp : p < 16) (n : Nat) :
+    ∀ c ∈ patternCells slotDiff p,
+      (run (decodeMS (writeState p)) (10000 + n)).col c =
+        (decodeMS (coupledState p)).col c := by
+  intro c hc
+  rw [run_add, written_eq_coupled p hp]
+  exact pattern_permanent p hp n c hc
+
 #print axioms pattern_permanent
+#print axioms written_pattern_permanent
 #print axioms partner
 #print axioms coverage12
 #print axioms futureCover
