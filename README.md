@@ -384,6 +384,30 @@ Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
 The 279 V216 Lean files for section 11 are provided as
 `v216-lean.zip` (unzip into `lean/` before rebuilding).
 
+## 12. Copy-type joint: north and east slots (class B, external dependency annotated)
+
+Update (25 Dec 2026): copy-type permanence is proved for one
+north-wall slot (centre (-29,278)) and one east-wall type-IIa
+slot (flips (272,-1),(272,0),(273,0) at t = 1,200,000), each
+individually, in the same 19-square spiral. In each case the
+branch satisfies the anchor invariant at every corresponding
+anchor (arrival times differ; no same-time agreement claim).
+Terminal theorems copy_permanent_north, copy_permanent_E.
+Lean 4.30.0, exit 0, no sorry/admit/native_decide, axioms
+propext/Classical.choice/Quot.sound only; external dependency
+Langton19.lean (offroad-ant, MIT). The 45 V217 Lean files are
+provided as `v217-lean.zip` (unzip into `lean/`).
+
+Scope: these two single-slot instances. Other slots,
+patterns, write times, spirals, and simultaneous multi-slot
+operation remain unproved (class D).
+
+Thank you to Aether-254, who discovered the copy-type joint
+mechanism. I am sorry for proving permanence without asking
+first; I thought the proof might be within reach and rushed
+ahead.
+
+
 ---
 
 AI assistance disclosure: this work was carried out with the
