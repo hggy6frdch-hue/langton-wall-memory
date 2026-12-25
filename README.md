@@ -182,10 +182,11 @@ file here. Hashes of key files as built:
 
 ## 5. What is not proved (class D)
 
-- Permanence of Aether-254's copy-type joint (defect copied into
-  the new wall each lap): unproved, simulation only. Our
-  `pattern_permanent` is about the mark left behind and does not
-  settle the copy-type question.
+- Permanence of Aether-254's copy-type joint in general: proved
+  in §7 for one reproduced instance only; all other patterns,
+  slots, write times and spirals remain unproved. Our
+  `pattern_permanent` is about the mark left behind, a different
+  mechanism.
 - Moving joints, interacting joints, read-out mechanisms, any
   computation, and a finite start ending in neither highway nor
   regular spiral: all open. In the searched range joints neither
@@ -201,6 +202,74 @@ file here. Hashes of key files as built:
 - Interaction by reducing slot spacing: none at spacing ≥ 4
   (exact additivity in range).
 
+## 7. Copy-type joint: permanence for one instance (class B, external dependency annotated)
+
+Update (2026-12-25): the copy-type permanence left open above is
+now proved in Lean 4 for **one concrete instance**: flipping
+(-269,-31), (-267,-30), (-268,-28) at t=1,200,000 in
+blueprint202609's 19-square spiral (Aether-254's example). This
+does not prove copy-type permanence for all 16 patterns, other
+slots, other write times or other spirals, which remain open
+(class D). The mark-type result (`written_pattern_permanent`)
+is unchanged and is a different mechanism.
+
+After transient parts 96, 192, 140, 128, the branch settles into
+a permanent cycle, proved from the even anchor k=4 (ax=-284;
+reference t=1,345,423, branch t=1,345,691) onward:
+
+- **Alternating 88/152 parts.** From each west-wall anchor
+  A (y=-19) to B (y=-31) the branch takes 88, then 152, then 88,
+  ... steps, against 96 steps for the reference on every lap.
+  Anchors move west by 1 (after an 88 part) and 3 (after a 152
+  part), i.e. by 4 per two laps, heading alternating dir 3/0.
+  At each anchor the branch/reference part templates agree on
+  their footprints.
+- **Identical segments.** Between parts, the branch trajectory
+  coincides with the reference trajectory exactly (pose and read
+  sequence); segment lengths agree (18503+256j and 18689+256j,
+  j counted from k=4). All lag change happens inside the parts.
+- **Lag grows by 48 per two laps** (-8 on an 88 part, +56 on a
+  152 part), hence without bound. Agreement is phase-aligned
+  only; positions at equal absolute times do not agree.
+- **The trace persists and grows.** The phase-aligned difference
+  set D stays inside the band y in [-32,-21], x <= -264, its
+  west end advancing with the anchor; the near-anchor profile of
+  D repeats with fixed period 2 (profA88/profA152). Segments
+  never visit D, so D is unchanged during each segment and the
+  band lengthens by 4 every two laps. The defect template is
+  thus reproduced in the new wall on every lap, while the old
+  trace remains behind.
+
+Proof chain: `V208CopyJoint.lean` (translation invariance,
+agreement on the visited footprint, conditional two-step
+assembly), `V209CopyTemplate.lean` (finite 88/152 detour
+templates by kernel `decide`), `V210CopySegment.lean` (segment
+coupling, reference 96-templates, profile table identities,
+anchor invariants Inv88/Inv152, conditional cycle
+`copy_cycle_conditional`), `V211CopySegPrem.lean` (segment
+premises discharged from the external `Langton19.lean` lap word),
+`V211CopyInit*.lean` with `V211ChunkR000..R134.lean` and
+`V211ChunkB000..B014.lean` (initial invariant at k=4 by
+10000-step kernel `decide` chunks), and `V211CopyClosure.lean`
+(terminal theorem `V211CopyClosure.copy_permanent`).
+
+Verification status as built here: Lean 4.30.0, all files exit 0,
+no sorry/admit/native_decide, `#print axioms copy_permanent`
+gives only propext, Classical.choice, Quot.sound. The external
+module `Langton19` (offroad-ant, MIT; commit and SHA-256 in §1)
+is required as before and is not vendored here; tracing all
+`import` lines, it is the only import not satisfied by a file
+in `lean/`.
+
+Scope limits: one flip instance only. Copy-type permanence for
+the other patterns, other slots/write times/spirals, moving or
+interacting joints, read-out, and any computation remain open
+(class D). No complete originality, world-first or priority is
+claimed: the copy-type mechanism is Aether-254's, the spiral is
+blueprint202609's, the lap proof is offroad-ant's, and the
+collection is nasqret's. Third-party review has not happened
+yet; corrections are very welcome, especially on attribution.
+
 ## References
 
 - Aether-254, comment on nasqret/langton#1 (wall joints, 16
@@ -212,4 +281,7 @@ file here. Hashes of key files as built:
 - Bartosz Naskręcki (nasqret), Langton's ant results collection
   aggregating the above, https://nasqret.github.io/langton/
 - Quintet records: wall-memory search notes v194–v199 (finite
-  reproduction, conditional lemma, lap check, coupling, bridge).
+  reproduction, conditional lemma, lap check, coupling, bridge)
+  and copy-type notes v200, v208–v211 (finite reproduction,
+  templates, segment coupling, segment premises, initial
+  invariant, closure).
