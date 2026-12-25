@@ -408,6 +408,30 @@ first; I thought the proof might be within reach and rushed
 ahead.
 
 
+## 13. Simultaneous multi-slot and north family (class B, external dependency annotated)
+
+Update (25 Dec 2026): simultaneous copy-type permanence is
+proved for one triple of slots dy = 0, -12, -24 (spacing 12),
+flipped simultaneously at t = 1,200,000, in the same
+19-square spiral: at every lap the combined anchor invariant
+holds (corresponding anchors; arrival times differ, no
+same-time claim). Terminal theorem copy_permanent_multi01224.
+North-wall conditional permanence for the q-family (q <= 60)
+and unconditional closure for cx = -9, -13, -29, -153, -157
+are also proved. Lean 4.30.0, exit 0, no
+sorry/admit/native_decide, axioms standard three only;
+external dependency Langton19.lean (offroad-ant, MIT). The
+105 V218 Lean files are provided as `v218-lean.zip`.
+
+Scope: stated instances only; other combinations/slots and
+read-out remain unproved (class D).
+
+I am sorry for proving permanence for your copy-type joint
+without asking first; I thought it might be within reach and
+rushed ahead. Thank you, Aether-254, for discovering the
+mechanism.
+
+
 ---
 
 AI assistance disclosure: this work was carried out with the
