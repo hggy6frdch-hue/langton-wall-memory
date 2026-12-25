@@ -9,12 +9,18 @@ C = finite computation, D = open/unproved, E = refuted in range).**
 > grateful to Aether-254 for the correction comment that pointed
 > this out, and we apologise for the confusion. Aether-254's joint
 > is a defect that is **copied into the new wall on each lap**
-> (copy-type joint); its permanence is **not proved** and rests on
-> simulation only. Our joint below is different: a **mark left
-> behind** by the ant, whose difference cells are never revisited.
-> What we prove (`pattern_permanent`) is permanence of that
-> left-behind mark, not permanence of Aether-254's copy-type
-> defect. The two mechanisms must not be identified.
+> (copy-type joint). At the time of that correction its permanence
+> was not proved and rested on simulation only. Our joint in
+> §2--§4 is different: a **mark left behind** by the ant, whose
+> difference cells are never revisited. What `pattern_permanent`
+> proves is permanence of that left-behind mark, not permanence of
+> Aether-254's copy-type defect. The two mechanisms must not be
+> identified. **Update (2026-12-25, later):** §7 now proves
+> permanence of the copy-type defect for **one concrete instance**
+> only (`copy_permanent`, class B with the external dependency
+> annotated there). Copy-type permanence in general -- other
+> patterns, slots, write times and spirals -- remains unproved
+> (class D).
 
 ## Abstract
 
@@ -23,20 +29,27 @@ wall of blueprint202609's 19-square expanding spiral creates a
 "joint" -- in Aether-254's sense a defect copied into the new wall
 on each lap -- and that all 16 four-bit patterns could be written
 at slots 24 squares apart and read after 1.2 million further steps.
-That copy-type permanence is simulation only and remains unproved
-(class C/D). The configuration we study and prove things about is
+Aether-254's report was simulation only; permanence of the
+copy-type defect is now proved in §7 for one concrete instance
+only, and remains unproved in general (class D). The
+configuration studied in §2--§4 is
 a different, mark-type joint: a mark left behind by the ant whose
 difference cells are never revisited. For that mark-type
 configuration we prove permanence in Lean 4 (class B, annotated
 for an external theorem dependency): for each of the 16 patterns
 written at t=100,000 into four west-wall slots, every difference
 cell keeps its coupled colour at all times after coupling
-(t=110,000), so the stored mark remains readable forever. This
-does not prove permanence of Aether-254's copy-type defect. The terminal theorem is
-`V199WallBridge.pattern_permanent`; it type-checks with exit 0, no
-sorry/admit/native_decide, and depends only on the standard axioms
-propext, Classical.choice and Quot.sound. No moving or interacting
-joints were observed; those questions remain open (class D).
+(t=110,000), so the stored mark remains readable forever. That
+mark-type result by itself does not prove permanence of
+Aether-254's copy-type defect; the separate copy-type result for
+one instance is in §7. The terminal theorems are
+`V199WallBridge.pattern_permanent` (mark-type, 16 patterns) and
+`V211CopyClosure.copy_permanent` (copy-type, one instance); both
+type-check with exit 0, no sorry/admit/native_decide, and depend
+only on the standard axioms propext, Classical.choice and
+Quot.sound. No moving joints were observed, and interacting
+joints are not proved here; those questions remain open
+(class D; see §5).
 
 This note claims no complete originality, no world-first and no
 priority: the wall-memory / copy-type joint mechanism is
@@ -89,8 +102,9 @@ actually steps on, after which ant position and heading rejoin the
 reference, while the board difference stays localised as a mark
 left behind and is never revisited. Differences that merely remain
 unvisited are excluded. By contrast, Aether-254's joint is a
-defect copied into the new wall on each lap; we do not prove
-permanence for that copy-type mechanism.
+defect copied into the new wall on each lap; §2--§4 do not prove
+permanence for that copy-type mechanism (one instance is proved
+separately in §7; the general statement remains class D).
 
 The proved configuration: four slots on the west wall x=-77 at
 y=-31,-7,17,41 (spacing 24); writing a bit flips the L-tromino
@@ -117,7 +131,10 @@ difference exactly 3 squares per set bit) holds at t=110,000.
   give exactly additive differences — no interaction observed.
   Memory only. This concerns our mark-type configuration; it is
   not evidence for or against permanence of Aether-254's
-  copy-type defect, which remains simulation-only (class C/D).
+  copy-type defect. Apart from the one instance proved in §7,
+  copy-type permanence remains unproved (class D), and this
+  mark-type interaction test says nothing about interaction of
+  copy-type slots.
 
 A C searcher and an independent Python checker agree on the above.
 Finite runs are evidence, not proof; permanence is §4.
@@ -127,7 +144,7 @@ Finite runs are evidence, not proof; permanence is §4.
 The proof is a chain of Lean files (all in `lean/` here, except
 the external `Langton19.lean` noted in §1). It proves permanence
 of the mark left behind (`pattern_permanent`), not of a
-copy-type defect:
+copy-type defect (the one proved copy-type instance is §7):
 
 1. `V195WallMemory.lean` — conditional step: if the reference
    trajectory never revisits the difference set D, then position,
@@ -187,10 +204,13 @@ file here. Hashes of key files as built:
   slots, write times and spirals remain unproved. Our
   `pattern_permanent` is about the mark left behind, a different
   mechanism.
-- Moving joints, interacting joints, read-out mechanisms, any
+- Moving joints, interacting joints (including interaction of
+  multiple copy-type slots), read-out mechanisms, any
   computation, and a finite start ending in neither highway nor
-  regular spiral: all open. In the searched range joints neither
-  move nor interact (class C).
+  regular spiral: all open as proved statements. In the finite
+  range searched in §3, mark-type joints neither move nor
+  interact (class C); that is not a proof about copy-type
+  interaction.
 - Permanence for other slots, write times, walls or spirals than
   the proved configuration above.
 - Third-party review of this proof has not happened yet.
@@ -285,3 +305,24 @@ yet; corrections are very welcome, especially on attribution.
   and copy-type notes v200, v208–v211 (finite reproduction,
   templates, segment coupling, segment premises, initial
   invariant, closure).
+
+## 8. Copy-type joint: second instance (class B, external dependency annotated)
+
+Update (25 Dec 2026): a second three-square flip,
+`(-269,-31), (-268,-28), (-266,-28)` written at `t = 1,200,000`
+in the same 19-square spiral (blueprint202609), also has proved
+permanent copy-type behaviour. It merges into the same invariant
+`Inv88` as the instance in section 7 (even anchor `(-284,-19)`,
+12 steps earlier), so the terminal theorem
+`V213CopyClosure.copy_permanent_new` reuses the section 7 cycle
+proof; only the finite arrival (`V213CopyInit.lean`, 15 chunks)
+is new. Lean 4.30.0, exit 0, no sorry/admit/native_decide,
+`#print axioms copy_permanent_new` gives only propext,
+Classical.choice and Quot.sound. External dependency is again
+`Langton19.lean` (offroad-ant, MIT) via section 7.
+
+Scope: two instances are proved. Other patterns, slots, write
+times and spirals, and interaction between multiple copy slots,
+remain unproved (class D). Attribution as in section 7:
+Aether-254 (copy-type mechanism), blueprint202609 (19-square
+spiral), offroad-ant (lap proof), nasqret (collection).
