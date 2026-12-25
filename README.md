@@ -326,3 +326,18 @@ times and spirals, and interaction between multiple copy slots,
 remain unproved (class D). Attribution as in section 7:
 Aether-254 (copy-type mechanism), blueprint202609 (19-square
 spiral), offroad-ant (lap proof), nasqret (collection).
+
+## 9. Third-party timestamps
+
+A SHA-256 manifest of this repository's contents
+(`timestamps/manifest-wall-memory-2026-12-25.md`, 215 files) was
+stamped with OpenTimestamps on 25 Dec 2026
+(`timestamps/manifest-wall-memory-2026-12-25.md.ots`; Bitcoin
+anchoring pending at stamp time, upgradeable with
+`ots upgrade`). A Wayback Machine capture of this repository
+was also taken on 25 Dec 2026:
+https://web.archive.org/web/20261225023631/https://github.com/hggy6frdch-hue/langton-wall-memory
+
+These prove the listed hashes existed by the anchoring/capture
+time; they do not prove priority, authorship, discovery time,
+minimality, or world-first status.
