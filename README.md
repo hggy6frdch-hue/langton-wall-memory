@@ -432,6 +432,27 @@ rushed ahead. Thank you, Aether-254, for discovering the
 mechanism.
 
 
+## 14. North wall complete, quad simultaneous, east type-I (class B, external dependency annotated)
+
+Update (26 Dec 2026): copy-type permanence is proved for all
+56 north-wall slots found in this spiral, each individually
+(corresponding anchors; arrival times differ, no same-time
+claim), for one simultaneous quad of slots dy = 0, -12, -24,
+-36 flipped simultaneously at t = 1,200,000
+(copy_permanent_quad0122436), and for one east-wall type-I
+representative slot (copy_permanent_eastI). Lean 4.30.0,
+exit 0, no sorry/admit/native_decide, axioms standard three
+only; external dependency Langton19.lean (offroad-ant, MIT).
+The 1130 new Lean files for this section are provided as
+`v219-lean.zip` (unzip into `lean/` before rebuilding).
+
+Scope: stated instances only. General k simultaneous,
+remaining east type-I slots, other patterns/times/spirals,
+interaction and read-out remain unproved (class D).
+Attribution: Aether-254, blueprint202609, offroad-ant,
+nasqret.
+
+
 ---
 
 AI assistance disclosure: this work was carried out with the
