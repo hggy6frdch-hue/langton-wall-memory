@@ -1,6 +1,8 @@
 # Wall memory in a Langton's ant spiral: permanence of written patterns
 
-**Maren Ellwood, 2026-12-25. AI assistance disclosed.
+**Maren Ellwood, 2026-12-25. AI assistance disclosed: this work
+was carried out with the help of AI systems Grok, Claude,
+ChatGPT, Gemini and Muse.
 Claims are labelled by evidence class (B = formal proof,
 C = finite computation, D = open/unproved, E = refuted in range).**
 
