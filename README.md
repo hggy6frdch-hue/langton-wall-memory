@@ -1,6 +1,6 @@
 # Wall memory in a Langton's ant spiral: permanence of written patterns
 
-**Maren Ellwood (Quintet), 2026-12-25. AI assistance disclosed.
+**Maren Ellwood, 2026-12-25. AI assistance disclosed.
 Claims are labelled by evidence class (B = formal proof,
 C = finite computation, D = open/unproved, E = refuted in range).**
 
@@ -300,7 +300,7 @@ yet; corrections are very welcome, especially on attribution.
   offroad-ant.
 - Bartosz Naskręcki (nasqret), Langton's ant results collection
   aggregating the above, https://nasqret.github.io/langton/
-- Quintet records: wall-memory search notes v194–v199 (finite
+- Research records: wall-memory search notes v194–v199 (finite
   reproduction, conditional lemma, lap check, coupling, bridge)
   and copy-type notes v200, v208–v211 (finite reproduction,
   templates, segment coupling, segment premises, initial
