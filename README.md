@@ -341,3 +341,20 @@ https://web.archive.org/web/20261225023631/https://github.com/hggy6frdch-hue/lan
 These prove the listed hashes existed by the anchoring/capture
 time; they do not prove priority, authorship, discovery time,
 minimality, or world-first status.
+
+## 10. Copy-type joint: third instance, south slot (class B, external dependency annotated)
+
+Update (25 Dec 2026): a third instance is proved. The flip
+`(-269,-47), (-267,-46), (-268,-44)` at `t = 1,200,000`, in a
+slot 16 squares south of the section 7 slot, has permanent
+copy-type behaviour (terminal theorem `copy_permanent_dy16`).
+The anchor is shifted south and the same 88/152 cycle structure
+applies. Lean 4.30.0, exit 0, no sorry/admit/native_decide,
+axioms propext/Classical.choice/Quot.sound only; external
+dependency `Langton19.lean` (offroad-ant, MIT).
+
+Scope: three instances proved. Other slots (including the
+remaining south slots, checked finitely only), patterns, write
+times, spirals, and multi-slot interaction remain unproved
+(class D). Attribution as before: Aether-254, blueprint202609,
+offroad-ant, nasqret.
