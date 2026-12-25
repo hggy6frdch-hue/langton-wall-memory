@@ -354,7 +354,32 @@ axioms propext/Classical.choice/Quot.sound only; external
 dependency `Langton19.lean` (offroad-ant, MIT).
 
 Scope: three instances proved. Other slots (including the
-remaining south slots, checked finitely only), patterns, write
+south slots dy=-12..-72 proved in section 11), patterns, write
 times, spirals, and multi-slot interaction remain unproved
 (class D). Attribution as before: Aether-254, blueprint202609,
 offroad-ant, nasqret.
+
+
+## 11. Copy-type joint: 16 south slots, individually (class B, external dependency annotated)
+
+Update (25 Dec 2026): copy-type permanence is proved for each
+of the 16 south slots dy = -12, -16, ..., -72 (4 apart),
+individually, in the same 19-square spiral. For each slot,
+flipping three squares at t = 1,200,000 leads to a branch
+trajectory satisfying, at every lap j, the anchor invariant at
+the corresponding anchor (-284-4j, -19-|dy|): same position and
+heading at corresponding anchors (arrival times differ; the
+branch lags, so there is no same-time agreement), template
+agreement, and board difference contained in the fixed wall
+band. Terminal theorems copy_permanent_dy12 ... dy72.
+Lean 4.30.0, exit 0, no sorry/admit/native_decide, axioms
+propext/Classical.choice/Quot.sound only; external dependency
+Langton19.lean (offroad-ant, MIT).
+
+Scope: these 16 single-slot instances, each proved separately.
+Simultaneous multi-slot operation, other slots/patterns/write
+times/spirals, and read-out remain unproved (class D).
+Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
+
+The 279 V216 Lean files for section 11 are provided as
+`v216-lean.zip` (unzip into `lean/` before rebuilding).
