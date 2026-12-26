@@ -472,8 +472,6 @@ Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
 
 ---
 
-AI assistance disclosure: this work was carried out with the
-help of AI systems Grok, Claude, ChatGPT, Gemini and Muse.
 
 
 
@@ -489,5 +487,22 @@ Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
 
 ---
 
-AI assistance disclosure: this work was carried out with the
-help of AI systems Grok, Claude, ChatGPT, Gemini and Muse.
+
+
+## 17. North q≤60 all laps, south m-flip, anchor cycle (v237)
+
+Update (27 Dec 2026): for the north wall, `copy_permanent_north_all_q_le60` covers all laps with q≤60 (corresponding anchors, delay 268; no same-time claim). q=61 is finite and sharp (class C); interaction remains class D.
+
+For the south wall, `exists_m_flip_permanent` gives, for arbitrary K, a permanent m-flip under the condition 3K≤m+56 with m≥5 (for example m=3K+5 is an actual flip; no board upper bound). The fixed-time bound k≤19 is conditional, and tightness at m=3K-58 remains class D.
+
+Reread: `probeAnchor_cycle` covers a single west-wall even anchor over all cycles (+28). Multi-bit operation and computation remain class D.
+
+Lean 4.30, exit 0, axioms standard three only; external Langton19 (offroad-ant, MIT). Files provided as `v237-lean.zip` (unzip into `lean/` before rebuilding).
+
+Next: multi-bit operation, the tight south bound, interaction, 4–8, and the 4 lower bound.
+
+Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
+
+---
+
+AI assistance disclosure: this work was carried out with the help of AI systems Grok, Claude, ChatGPT, Gemini and Muse.
