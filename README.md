@@ -455,5 +455,24 @@ nasqret.
 
 ---
 
+
+
+## 15. East wall type-I complete, simultaneous joints up to k=12, and north forward discharge (v232)
+
+Update (26 Dec 2026): the east wall type-I case is complete in the stated scope: all 55 east slots are proved individually (anchors differ; no same-time claim for those 55). Separately, simultaneous joints at spacing 12 are proved for k=5..12 at t=1,200,000; together with §13--§14 this covers simultaneous k=3..12 in the stated scope.
+
+For the north wall, forward discharge is proved for 6≤q≤37 (`north_forward`). This is not a complete replacement result: the footprint cases q≤5 and q>37 remain open.
+
+Lean 4.30, exit 0, no sorry, axioms standard three only; external Langton19 / offroad dependency (MIT). The Lean sources for this section are provided as `v232-lean.zip`.
+
+Scope: stated instances only. General k≥13, interaction between joints, and read-out remain unproved (class D).
+
+Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
+
+
+---
+
 AI assistance disclosure: this work was carried out with the
 help of AI systems Grok, Claude, ChatGPT, Gemini and Muse.
+
+
