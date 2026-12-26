@@ -476,3 +476,18 @@ AI assistance disclosure: this work was carried out with the
 help of AI systems Grok, Claude, ChatGPT, Gemini and Muse.
 
 
+
+## 16. North shift replacement complete to q=60, read-out discharge (v234)
+
+Update (27 Dec 2026): the north shift replacement is complete to q=60, with read-out discharge. Forward discharge holds for q≤60; q≤5 is finite; q=61 is sharp (class C). The read-out footprint is discharged (+28), conditional on Inv88.
+
+Not proved here (class D): Inv88 itself, multi-bit operation, reread, interaction, and computation.
+
+Lean 4.30, exit 0, no sorry/admit/axiom/native_decide; `#print axioms` = standard three only; external Langton19 (offroad-ant, MIT). Files provided as `v234-lean.zip` (unzip into `lean/` before rebuilding).
+
+Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
+
+---
+
+AI assistance disclosure: this work was carried out with the
+help of AI systems Grok, Claude, ChatGPT, Gemini and Muse.
