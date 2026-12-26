@@ -507,5 +507,22 @@ Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
 
 
 
-AI assistance disclosure: this work was carried out with the help of AI systems Grok, Claude, ChatGPT, Gemini and Muse.
 
+## 18. Multi-bit read-out, tight south bound, mark+copy (v238)
+
+Update (27 Dec 2026): multi-bit read-out is proved. `readout_multibit_additivity` gives, for arbitrary K with m≥1 and 3K≤m+60, a delay of 28·popcount, with composition by xor. Only the all-ones case is identified with an actual flip board; identification for proper subsets remains unproved (class D).
+
+South wall: `flip_permanent_tight` gives, for arbitrary K with m≥5 and 3K≤m+58, a permanent flip, and the bound is tight: m=3K−58 works for K≥21, while m=3K−59 collapses (finite check, class C).
+
+Interaction: `mark_copy_permanent` shows that a west-wall mark (all 16 patterns) and a west-wall copy do not interact. For north-wall pairs, additivity holds if and only if the spacing is at least 3 in finite checks (class C); the corresponding Lean proofs remain open (class D).
+
+Lean 4.30, exit 0, axioms standard three only; external Langton19 (offroad-ant, MIT). Files provided as `v238-lean.zip` (unzip into `lean/` before rebuilding).
+
+Next: identification for proper subsets, the north 152 probe, interaction in Lean, 4–8, and the 4 lower bound.
+
+Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
+
+---
+
+
+AI assistance disclosure: this work was carried out with the help of AI systems Grok, Claude, ChatGPT, Gemini and Muse.
