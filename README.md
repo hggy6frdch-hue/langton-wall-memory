@@ -526,3 +526,23 @@ Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
 
 
 AI assistance disclosure: this work was carried out with the help of AI systems Grok, Claude, ChatGPT, Gemini and Muse.
+
+
+---
+
+
+## 19. Proper-subset identification, north 152 probe, mark+north copy at q=10 (v239)
+
+Update (27 Dec 2026): identification for proper subsets is proved. `flip_eq_combinedMaskState` gives, for arbitrary K and an arbitrary mask with m≥5 and 3K≤m+56, that the actual board equals the combined mask state, with excess 268×popcount (class B). Its corollary `readout_subset_actual` gives re-read with delay 28×popcount (class B).
+
+North wall: the 152 probe gives 152→148, i.e. −4; the north even anchor gives +28 and the north odd anchor leg gives −4, for q≤60 (class B).
+
+Interaction: `mark_north_copy_permanent` is proved only for q=10 (class B); other q remain class D.
+
+Not proved here (class D): tightness, north multi-cycle behaviour, q≥61, general interaction, and R2.
+
+Lean 4.30, exit 0, axioms standard three only; external Langton19 (offroad-ant, MIT). Files provided as `v239-lean.zip` (unzip into `lean/` before rebuilding).
+
+Next: extend mark+north copy beyond q=10 towards q≤60, screen revision, 4–8, and the 4 lower bound.
+
+Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
