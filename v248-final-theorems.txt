@@ -77,3 +77,5 @@ nasqret (aggregation), 404RubberDuck / Benjamin Gundersen
    computation connection. The double spiral itself is due to
    404RubberDuck (Benjamin Gundersen); its external Lean proof was
    not rebuilt here.
+
+Notation:   'west 18' means i=0 to 18 inclusive:   i=0 from section 24, plus i=1..18   above.
