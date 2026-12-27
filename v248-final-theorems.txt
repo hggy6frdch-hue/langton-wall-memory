@@ -1,0 +1,79 @@
+Final theorem statements for section 25 (v248), plain text.
+Place this file beside v248-lean.zip so the statements can be read
+without expanding the archive. Full definitions are in the Lean files
+inside the archive (unzip into lean/, together with previously
+published files). Lean 4.30.0, axioms within the standard three
+(propext, Classical.choice, Quot.sound); external dependency
+Langton19.lean (offroad-ant, MIT). Corresponding anchors only;
+no same-time claim. No minimality, world-first, priority, or
+complete-originality claim.
+Attribution: Aether-254 (mark/copy-type joint mechanism),
+blueprint202609 (19-square spiral), offroad-ant (Langton19.lean, MIT),
+nasqret (aggregation), 404RubberDuck / Benjamin Gundersen
+(double spiral).
+
+1. East multi-slot, spacing Delta q = 3, unconditional (class B)
+   File: lean/V247EastFinal.lean
+   - east_initial_invEK88_uncond {K q0 : Nat}
+       (hK1 : 1 <= K) (hKq : q0 + 3 * K <= 56) :
+       InvEK88 K q0 (fun i => SseqEK q0 i 0)
+         (pbState (pbVec q0) (combinedAnchorEK K q0)) 0
+   - east_permanent_uncond {K q0 : Nat}
+       (hK1 : 1 <= K) (hKq : q0 + 3 * K <= 56) (n : Nat) :
+       InvEK88 ... n /\ InvEK152 ... n
+     (actual simultaneous-flip trajectory, every lap n; this closes
+      the conditional statement of section 24 for every K, q0 in range)
+   Maximal case also proved separately in
+   lean/V245EastK18Assembly.lean: initial_invEK88_K18 and
+   east_K18_permanent (K = 18, q0 = 0, slots q = 0,3,...,51).
+
+2. East mixed gaps (class B)
+   Files: lean/V247EastFinal.lean, lean/V247EastMixed.lean
+   - east_stage_main_uncond / mixed_anchor_diff_uncond /
+     east_mixed_initial_uncond: slot sequence q with every gap >= 3,
+     1 <= K, last slot q (K-1) <= 53: initial stage decomposition,
+     combined anchor diff, and initial combined invariant InvEK88Mix
+     on the actual flip trajectory, unconditional.
+   - east_mixed_permanent_g4_uncond {q : Nat -> Nat} {K : Nat}
+       (hK1 : 1 <= K)
+       (hgap : forall i, i + 1 < K -> q i + 4 <= q (i + 1))
+       (hlast : q (K - 1) <= 53) (n : Nat) :
+       InvEK88Mix q K ... n /\ InvEK152Mix q K ... n
+     (every gap >= 4: even/odd half-cycles and permanence at every
+      lap on the actual trajectory, unconditional.)
+   Unproved (class D): mixed sequences containing a gap of exactly 3
+   (half-cycle), Delta q = 1, 2 destruction, mark+east, east combined
+   with other walls, sequential write/erase, computation connection.
+
+3. West dy = -12i (i = 1..18) combined with north q <= 60 (class B)
+   File: lean/V245WestNorth.lean
+   For each i = 1..18 and every q <= 60, simultaneous flips at
+   t = 1,200,000: comb_identification_dy{12i} (actual trajectory
+   equals the combined xor board after 145959 + 96i steps),
+   actual_odd_j0_dy{12i}, actual_permanent_dy{12i} (every lap).
+   With section 24 (i = 0), all 18 west slots combine with north.
+   Unproved (class D): i >= 19 at this flip time (finite checks show
+   the fixed-time configuration fails there; no impossibility claim),
+   q >= 61, west multi-slot x north.
+
+4. Double spiral: local replay windows (class B, conditional) and
+   probe read-out (class C, finite)
+   File: lean/V247Double.lean (standalone, Lean core only)
+   - transport_window / transport_iso: finite-window transport under
+     rotation/translation, given entry pose and window colours match.
+   - slot_replay (14 steps, residual 7 cells),
+     probe_interaction_replay (1 vs 33 steps),
+     probe_detour_replay (12 vs 44 steps; difference 32):
+     canonical windows proved by kernel decide.
+   - slot_write_window, probe_interaction_window,
+     probe_detour_window, probe_detour_window_marked: transported
+     forms under the explicit entry-patch hypothesis.
+   Finite checks (class C, not proof): five mark slots persist with
+   selective probe read-out (+32 steps per present probed slot;
+   weighted two-flip probes give weights 24, 36, 52, 96, 128, so one
+   delay value distinguishes all 32 masks in the checked range).
+   Unproved (class D): that the concrete double spiral presents the
+   entry patch for every pair/slot, infinite persistence, erasure,
+   computation connection. The double spiral itself is due to
+   404RubberDuck (Benjamin Gundersen); its external Lean proof was
+   not rebuilt here.
