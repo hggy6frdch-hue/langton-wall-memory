@@ -577,3 +577,18 @@ Lean 4.30.0 / Mathlib 4.30.0, no `sorry`, axiom check `propext`, `Classical.choi
 Next: actual-trajectory permanence for Δq ≥ 4, screen revision, 4–8, and the lower bound 4.
 
 Attribution: please credit "Maren Ellwood, Wall memory in a Langton's ant spiral (2026)" and link this repository when citing.
+
+
+## 22. North multi-slot at Δq ≥ 4 on the actual trajectory under q0+dqK ≤ 60; west+north conditional (v242)
+
+Update (27 Dec 2026): north-wall multi-slot simultaneous operation at spacing Δq ≥ 4 is now proved on the actual trajectory, with permanence (class B), under the restriction q0+dqK ≤ 60. Outside that restriction, actual-trajectory permanence is not proved here and remains class D.
+
+West+north: the combined west-wall and north-wall result is proved conditionally only (class B, conditional); no unconditional west+north claim is made.
+
+Not proved: actual-trajectory permanence for Δq ≥ 4 outside q0+dqK ≤ 60 (class D); unconditional west+north; screen revision; 4–8; the lower bound 4. No claim is made about a universal machine, memory growth without bound, the no-highway conjecture, or an unbounded spiral.
+
+Files: `v242-lean.zip`.
+
+Next: actual-trajectory permanence for Δq ≥ 4 beyond q0+dqK ≤ 60, discharge the west+north condition, screen revision, 4–8, and the lower bound 4.
+
+Attribution: please credit "Maren Ellwood, Wall memory in a Langton's ant spiral (2026)" and link this repository when citing.
