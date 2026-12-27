@@ -563,3 +563,17 @@ Lean 4.30, exit 0, axioms standard three only; external Langton19 (offroad-ant, 
 Next: discharge the initial `InvNK88`, screen revision, 4–8, and the 4 lower bound.
 
 Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
+
+## 21. North multi-slot at Δq = 3 on the actual trajectory; Δq ≥ 4 abstract only (v241)
+
+Update (27 Dec 2026): north-wall multi-slot simultaneous operation at spacing Δq = 3 is now proved on the actual trajectory, with permanence (class B). This discharges the actual-trajectory permanence step for Δq = 3 left open in §20.
+
+For Δq ≥ 4, the result in this version is abstract only: actual-trajectory permanence is not proved here and remains class D.
+
+Not proved: actual-trajectory permanence for Δq ≥ 4; screen revision; 4–8; the lower bound 4. No claim is made about a universal machine, memory growth without bound, the no-highway conjecture, or an unbounded spiral.
+
+Lean 4.30.0 / Mathlib 4.30.0, no `sorry`, axiom check `propext`, `Classical.choice`, `Quot.sound` only. Files: `v241-lean.zip`.
+
+Next: actual-trajectory permanence for Δq ≥ 4, screen revision, 4–8, and the lower bound 4.
+
+Attribution: please credit "Maren Ellwood, Wall memory in a Langton's ant spiral (2026)" and link this repository when citing.
