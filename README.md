@@ -525,7 +525,7 @@ Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
 ---
 
 
-AI assistance disclosure: this work was carried out with the help of AI systems Grok, Claude, ChatGPT, Gemini and Muse.
+
 
 
 ---
@@ -625,3 +625,24 @@ Files: `v244-lean.zip`.
 Next: discharge the east condition and extend the east actual result beyond the triple.
 
 Attribution: please credit "Maren Ellwood, Wall memory in a Langton's ant spiral (2026)" and link this repository when citing.
+
+
+## 25. East general K unconditional, mixed gap >= 4, west 18 x north, double-entry probe (v248)
+
+Update (28 Dec 2026): east wall, general K, unconditional: `east_permanent_uncond` is proved (class B), with q0+3K <= 56.
+
+East mixed gaps: `east_mixed_permanent_g4_uncond` is proved for gap >= 4 (class B), with last <= 53; gap >= 3 is covered only in the initial part.
+
+West x north: west dy i=1..18 combined with north q <= 60 is proved (class B).
+
+Double entry: the local replay is proved conditionally (class B, conditional); the probe is finite (class C).
+
+Not proved (class D): the east gap-3 mixed case; Delta 1,2; west i >= 19, q >= 61, or multi-slot x north; and, for double entry, general n, the infinite case, erasure, and computation. No claim is made about a universal machine, memory growth without bound, the no-highway conjecture, or an unbounded spiral.
+
+Files: `v248-lean.zip`; the final theorem statements in plain text are in `v248-final-theorems.txt`.
+
+Next: west multi-slot x north, east gap-3 mixed, double-entry patch, and 5-8 search.
+
+Sources / attribution: Aether-254, blueprint202609, offroad-ant, nasqret, 404RubberDuck. Please credit "Maren Ellwood, Wall memory in a Langton's ant spiral (2026)" and link this repository when citing.
+
+AI-assisted.
