@@ -592,3 +592,17 @@ Files: `v242-lean.zip`.
 Next: actual-trajectory permanence for Δq ≥ 4 beyond q0+dqK ≤ 60, discharge the west+north condition, screen revision, 4–8, and the lower bound 4.
 
 Attribution: please credit "Maren Ellwood, Wall memory in a Langton's ant spiral (2026)" and link this repository when citing.
+
+## 23. North restriction removed except last slot ≤ 60; west+north combined board (v243)
+
+Update (27 Dec 2026): for the north wall, the restriction is removed except that only the last slot must satisfy ≤ 60; virtual slots are unrestricted. Actual-trajectory permanence is proved (class B).
+
+West+north: the combined board is proved (class B); the actual trajectory remains class D.
+
+Not proved: west+north on the actual trajectory (class D). No claim is made about a universal machine, memory growth without bound, the no-highway conjecture, or an unbounded spiral.
+
+Files: `v243-lean.zip`.
+
+Next: west+north initial xor, mixed gap.
+
+Attribution: please credit "Maren Ellwood, Wall memory in a Langton's ant spiral (2026)" and link this repository when citing.
