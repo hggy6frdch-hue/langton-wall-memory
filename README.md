@@ -647,5 +647,5 @@ Sources / attribution: Aether-254, blueprint202609, offroad-ant, nasqret, 404Rub
 
 AI-assisted.
 
-Notation:'west 18' means west dy i=0 to 18inclusive (not i=1 to 18).
+Notation:  'west 18' means west dy i=0 to 18  inclusive (not i=1 to 18).
     
