@@ -606,3 +606,22 @@ Files: `v243-lean.zip`.
 Next: west+north initial xor, mixed gap.
 
 Attribution: please credit "Maren Ellwood, Wall memory in a Langton's ant spiral (2026)" and link this repository when citing.
+
+
+## 24. West+north actual trajectory, north mixed gap, east conditional and actual triple, south odd read-out (v244)
+
+Update (27 Dec 2026): west+north is now proved on the actual trajectory (class B).
+
+North wall: the mixed-gap case is proved (class B).
+
+East wall: the conditional result is proved (class B, conditional), and the actual triple is proved (class B).
+
+South wall: the odd read-out is proved (class B).
+
+Not proved: the east result without its condition, or beyond the stated actual triple (class D). No claim is made about a universal machine, memory growth without bound, the no-highway conjecture, or an unbounded spiral.
+
+Files: `v244-lean.zip`.
+
+Next: discharge the east condition and extend the east actual result beyond the triple.
+
+Attribution: please credit "Maren Ellwood, Wall memory in a Langton's ant spiral (2026)" and link this repository when citing.
