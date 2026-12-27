@@ -627,13 +627,13 @@ Next: discharge the east condition and extend the east actual result beyond the 
 Attribution: please credit "Maren Ellwood, Wall memory in a Langton's ant spiral (2026)" and link this repository when citing.
 
 
-## 25. East general K unconditional, mixed gap >= 4, west 18 x north, double-entry probe (v248)
+## 25. East general K unconditional, mixed gap >= 4, west 18(i=0..18) x north, double-entry probe (v248)
 
 Update (28 Dec 2026): east wall, general K, unconditional: `east_permanent_uncond` is proved (class B), with q0+3K <= 56.
 
 East mixed gaps: `east_mixed_permanent_g4_uncond` is proved for gap >= 4 (class B), with last <= 53; gap >= 3 is covered only in the initial part.
 
-West x north: west dy i=1..18 combined with north q <= 60 is proved (class B).
+West x north: west dy i=0..18 combined with north q <= 60 is proved (class B).
 
 Double entry: the local replay is proved conditionally (class B, conditional); the probe is finite (class C).
 
@@ -646,3 +646,6 @@ Next: west multi-slot x north, east gap-3 mixed, double-entry patch, and 5-8 sea
 Sources / attribution: Aether-254, blueprint202609, offroad-ant, nasqret, 404RubberDuck. Please credit "Maren Ellwood, Wall memory in a Langton's ant spiral (2026)" and link this repository when citing.
 
 AI-assisted.
+
+Notation:'west 18' means west dy i=0 to 18inclusive (not i=1 to 18).
+    
