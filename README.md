@@ -546,3 +546,20 @@ Lean 4.30, exit 0, axioms standard three only; external Langton19 (offroad-ant, 
 Next: extend mark+north copy beyond q=10 towards q≤60, screen revision, 4–8, and the 4 lower bound.
 
 Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
+
+
+---
+
+## 20. Mark+north copy to q≤60, north multi-slot Δq=3 conditional (v240)
+
+Update (27 Dec 2026): interaction between a west-wall mark and a north-wall copy is proved for q≤60 (class B), extending the q=10 case of §19.
+
+North wall multi-slot: simultaneous operation at spacing Δq=3 is proved conditionally (class B, conditional). The initial invariant `InvNK88` needed to discharge the condition is not proved here and remains class D; no unconditional north multi-slot claim is made.
+
+Not proved here (class D): the initial `InvNK88`, q≥61, and general interaction beyond the stated cases.
+
+Lean 4.30, exit 0, axioms standard three only; external Langton19 (offroad-ant, MIT). Files provided as `v240-lean.zip` (unzip into `lean/` before rebuilding).
+
+Next: discharge the initial `InvNK88`, screen revision, 4–8, and the 4 lower bound.
+
+Attribution: Aether-254, blueprint202609, offroad-ant, nasqret.
