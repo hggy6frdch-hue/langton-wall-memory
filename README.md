@@ -649,3 +649,20 @@ AI-assisted.
 
 Notation:  'west 18' means west dy i=0 to 18  inclusive (not i=1 to 18).
     
+
+## 26. Gap-3 mixed walls, mark four walls, west i0..18 (v269)
+
+Section 26 has been added for v269. The claim scope is exactly as follows, with claims labelled by evidence class (B = formal proof, C = finite computation, D = open/unproved).
+
+- **B:** East/north gap >= 3 permanent walls.
+- **B:** Mark four-wall permanence for west i = 0..18 as a conjunction. This is a conjunction of the individual wall statements, not a unified, simultaneous, multi-slot, or all-lap theorem.
+- **C:** West 171 drift (finite computation).
+- **C:** Double scan, conditional / finite range only; this is not a general-m double theorem.
+- **D (unproved):** gap < 3, multi-slot integration, west all-lap permanence, and the general-m double case.
+- **D (not done):** A clean published-files-only rebuild has **NOT** been done. No clean-rebuild or independent-reproduction claim is made for v269.
+
+Source files for this section: `v269-lean.zip` and `v269-final-theorems.txt` in the repository root.
+
+Maren Ellwood
+
+AI-assisted.
