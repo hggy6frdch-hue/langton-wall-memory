@@ -1,0 +1,167 @@
+Final theorem statements for section 26 (v249-v267), plain text.
+Place this file beside v269-lean.zip so the statements can be read
+without expanding the archive. Full definitions are in the Lean files
+inside the archive (unzip into lean/, together with previously
+published files and earlier section archives). Lean 4.30.0; external
+dependency Langton19.lean (offroad-ant, MIT). Corresponding anchors
+only; no same-time claim. No minimality, world-first, priority, or
+complete-originality claim.
+Attribution: Aether-254 (mark/copy-type joint mechanism),
+blueprint202609 (19-square spiral), offroad-ant (Langton19.lean, MIT),
+nasqret (aggregation), 404RubberDuck / Benjamin Gundersen
+(double spiral).
+
+1. East mixed gaps >= 3, actual trajectory (class B)
+   File: lean/V249EastGap3.lean
+   - east_mixed_permanent_g3_uncond {q : Nat -> Nat} {K : Nat}
+       (hK1 : 1 <= K)
+       (hgap : forall i, i + 1 < K -> q i + 3 <= q (i + 1))
+       (hlast : q (K - 1) <= 53) (n : Nat) :
+       InvEK88Mix q K ... n /\ InvEK152Mix q K ... n
+     (gaps of exactly 3 included; every lap n; this closes the
+      gap-exactly-3 case left open in section 25.)
+   Unproved (class D): gaps < 3 (Delta q = 1, 2), last slot > 53.
+
+2. North mixed gaps >= 3, actual trajectory (class B)
+   File: lean/V250NorthGap3.lean
+   - north_multi_permanent_mix_actual_g3 {q : Nat -> Nat} {K : Nat}
+       (hK1 : 1 <= K)
+       (hgap : forall i, i + 1 < K -> q i + 3 <= q (i + 1))
+       (hlast : q (K - 1) <= 60) (n : Nat) :
+       InvNK88Mix q K ... n /\ InvNK152Mix q K ... n
+   Unproved (class D): gaps < 3, north q >= 61.
+
+3. Mark+east multi-slot (class B), mark p < 16
+   File: lean/V254MarkEast.lean
+   - mark_east_multi_permanent {q : Nat -> Nat} {K p : Nat}
+       (hK1 : 1 <= K)
+       (hgap : forall i, i + 1 < K -> q i + 3 <= q (i + 1))
+       (hlast : q (K - 1) <= 53) (hp : p < 16) (j : Nat) :
+       pose/heading agreement with the east-only branch at every
+       east even anchor j, board difference exactly markDiff p.
+   - mark_east_dq3_permanent: Delta q = 3 form, q0 + 3K <= 56.
+     (Gap >= 4 form: mark_east_mixed_g4_permanent.)
+
+4. Mark+east+north, actual trajectory (class B)
+   File: lean/V258MarkLow.lean
+   - mark_east_north_actual_all {q r p : Nat}
+       (hq : q <= 53) (hr : r <= 60) (hp : p < 16) (k : Nat) :
+       run (combFlipMEN q r p) ((192705 + 32 * q)
+         + cycleStepsFrom 1 k)
+         = combinedMarkEastNorth q r p (1 + k)
+
+5. Mark+east+south / west i = 1..18, actual trajectory (class B)
+   File: lean/V261MarkEastSouthIdent.lean
+   - mark_east_south_actual_uncond {q s p : Nat}
+       (hq : q <= 53) (hs : s <= 51) (hp : p < 16) (k : Nat) :
+       run (combFlipMES q s p) ((155089 + 32 * q)
+         + cycleStepsFrom 0 k)
+         = combinedMarkEastSouth (synthW s) q s p k
+   - mark_east_west_actual_uncond {q i p : Nat}
+       (hq : q <= 53) (hi1 : 1 <= i) (hi18 : i <= 18)
+       (hp : p < 16) (k : Nat) : same with s = 3i - 3.
+     (synthW s is a synthetic south branch sequence; no statewise
+      identification of synthW with the south-only actual branch is
+      claimed.)
+
+6. Four-wall mark+east+north+south/west i = 1..18, actual (class B)
+   File: lean/V265MarkInitialLow.lean
+   - mark_east_north_south_actual_all {q r s p : Nat}
+       (hq : q <= 53) (hs : s <= 51) (hr : r <= 60)
+       (hp : p < 16) (k : Nat) :
+       run (combFlipMENS q r s p) ((193013 + 32 * q)
+         + cycleStepsFrom3 1 k)
+         = combinedMarkEastNorthSouth (synthW s) q r s p (1 + k)
+   - mark_east_north_west_actual_all {q r i p : Nat}
+       (hq : q <= 53) (hi1 : 1 <= i) (hi18 : i <= 18)
+       (hr : r <= 60) (hp : p < 16) (k : Nat) :
+       same with s = 3i - 3 (west i = 1..18).
+
+7. Four-wall mark+east+north+west i = 0..18, actual (class B,
+   unconditional; two anchor forms)
+   Files: lean/V267MarkInitialW0Low.lean (terminal),
+   lean/V267MarkInitialW0.lean, lean/V267West0Ident.lean,
+   lean/V267MarkStrongW0.lean, lean/V267MarkNorthEW0.lean,
+   lean/V267MarkNorthEW0Low.lean, lean/V267West0Stage.lean,
+   lean/V267West0Checker.lean, lean/V267West0Chunk00..15.lean,
+   lean/V267West0Final.lean
+   - mark_east_north_west0_actual_all {q r p : Nat}
+       (hq : q <= 53) (hr : r <= 60) (hp : p < 16) (k : Nat) :
+       run (combFlipMENW0 q r p)
+           ((155357 + 32 * q) + cycleStepsFrom3 0 k)
+         = combinedMarkEastNorthWest0 branchAnchor q r p k
+     (The initial mark-avoidance and cycle-0 identification
+      hypotheses left open earlier are discharged here; west i = 0
+      is treated as the s = -3 case of the south parameterisation.)
+   - mark_east_north_west_actual_i0_18 {q r p : Nat}
+       (hq : q <= 53) (hr : r <= 60) (hp : p < 16) (k : Nat) :
+       (the i = 0 statement above, cycle-0 anchor) /\
+       forall i, 1 <= i -> i <= 18 ->
+         run (combFlipMENS q r (3*i - 3) p)
+             ((193013 + 32 * q) + cycleStepsFrom3 1 k)
+           = combinedMarkEastNorthSouth (synthW (3*i - 3)) q r
+               (3*i - 3) p (1 + k)
+     (Conjunction of two anchor forms / board definitions; no
+      single unified i = 0..18 statement is claimed.)
+
+8. West multi-slot with north (class C refutation of superposition;
+   class B conditional reductions incl. gap0 discharge;
+   all-lap permanence class D)
+   Files: lean/V249WestNorthMulti.lean, lean/V252WestLap.lean,
+   lean/V253WestStrip.lean, lean/V254WestNorth.lean,
+   lean/V264WestTotal.lean, lean/V265WestCap.lean,
+   lean/V266WestGap0.lean, lean/V267WestDecomp.lean (terminal)
+   Finite checks (class C, not proof): xor superposition of
+   single-slot diffs fails for all 171 west pairs a < b <= 18
+   (north q in {0,1,30,59,60} and without north), 20-cell residual;
+   pair (0,1)+north 0 drifts (-4,+6)/lap; north-merged template
+   exact for j = 157..700 (544 laps); invariant/decomposition
+   components checked j = 157..700.
+   - gap0_decomp_odd / gap0_decomp_even (V267WestDecomp):
+     from BranchPoseInvOdd/Even j B alone (j >= 157, matching
+     parity), actual gap0 flip parity = gap0DecompParOdd/Even j c
+     at every cell c, and gap0 exit pose = common0 entry
+     (4j - 542, basenOf j + 6) dir 1. (Conditional on the
+     invariant; the invariant for all j is class D.)
+   - common0/1/2/3_decomp_of_agree: common stage parity =
+     common*DecompPar from stage entry pose + entry-footprint
+     agreement of each scan block / fixed piece. Entry agreement
+     itself is unproved (class D); agree_of_prior /
+     scan_agree_of_prior give its inheritance form from prior
+     colours.
+   - next_ranges_odd / next_ranges_even: west/south components of
+     invariant regeneration from invariant + branch premise bundle.
+     Remaining regeneration, pose-invariant closure, and all-lap
+     permanence are not proved for all j (class D).
+
+9. Double spiral scan interface (class B conditional; class C
+   finite; general-m premise satisfaction class D)
+   File: lean/V267Double.lean (standalone, Lean core only;
+   supersedes V266Double)
+   - hole_of_rel {s : Nat -> State}
+       (h : ConstWindowRelPatternPremises s) :
+       forall m c, VisitedOf s pairLen m c -> ~ holeRect m c
+   - persistence_of_rel: from ConstWindowRelPatternPremises s,
+     R1Patch (m >= 1), R2Patch (m >= 3), and the stated
+     experiment/probe shape hypotheses, the persistence conclusion.
+   - scanPremises_iff_rel: ConstWindowScanPremises (pre/rest
+     prefix/suffix wall-scan trajectory correspondence, two
+     next-cell colour equalities, gap-start direction, mid-visited
+     parity) is equivalent to the relative premise bundle above,
+     neither stronger nor weaker.
+   - hole_of_scan / persistence_of_scan: hole avoidance and
+     persistence from the scan bundle (+ R1/R2).
+   - growingColorParity_of_scan: growing colour/parity component
+     from scan data + geometry.
+     The concrete double spiral satisfying the scan bundle and
+     R1/R2 for general m is not proved (class D); finite checks
+     pairs 0..255 are class C. The double spiral is due to
+     404RubberDuck (Benjamin Gundersen); its external Lean proof
+     was not rebuilt here. Finite probe read-out is class C.
+
+Unproved overall (class D): gap < 3; east last > 53; north q >= 61;
+east/north multi-slot + mark in the four-wall form; west-pair
+invariant, entry agreement, and all-lap permanence for all j;
+double-spiral premise satisfaction for general m and infinite
+persistence; erasure; sequential write/erase; general read-out;
+computation connection; third-party review.
